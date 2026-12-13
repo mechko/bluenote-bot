@@ -1,0 +1,14 @@
+bluenote-robot.py
+  h_24237b24c006bd 63-64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6d78865f51e3e8a8a777f3eb499182b6b446f3ee",
+  "prompts": {},
+  "humans": {
+    "h_24237b24c006bd": {
+      "author": "Mirko Swillus <mechko@mk0.eu>"
+    }
+  }
+}
