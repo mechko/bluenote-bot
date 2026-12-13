@@ -60,8 +60,8 @@ if not mode_boost_only:
         c = Calendar(ics_content)
         for e in c.timeline.today():    
             status += "Heute um " + e.begin.to('local').format("HH") + " Uhr im Blue Note: "
-            status += e.name
-            status += " https://" + e.description + "\n"
+            status += e.description
+            status += " https://" + e.url + "\n"
     except:
         pass
 
