@@ -51,22 +51,38 @@ for status in statuses:
 
 # If there was no update today yet, we go check if there's something in the calendar for today.
 if not mode_boost_only:
-    status = ""
 
+    number_of_events = 0
     try:
         ics = requests.get(bluenote_ics)
         ics_content = ics.content.decode("UTF-8")
 
         c = Calendar(ics_content)
-        for e in c.timeline.today():    
-            status += "Heute um " + e.begin.to('local').format("HH") + " Uhr im Blue Note: "
-            status += e.description
-            status += " https://" + e.url + "\n"
-    except:
-        pass
+        events_today = list(c.timeline.today())
+        for e in events_today:
+            number_of_events += 1
+            status = "Heute um " + e.begin.to('local').format("HH") + " Uhr im Blue Note: "
+            status += e.description + "\n"
+            status += e.url + "\n"
+            status += " #dresden #neustadt #jazz #music"
 
-    if status:
-        print(status)
-        mastodon.status_post(status + " #dresden #neustadt #jazz #music")
-    else:
-        print("No events found for today.")
+            length = len(status)
+
+            if length >= 1000:
+                cutDescription = length - 1000
+                status = "Heute um " + e.begin.to('local').format("HH") + " Uhr im Blue Note: "
+                status += e.description[:1000 - cutDescription - 4] + "...\n"
+                status += e.url + "\n"
+                status += " #dresden #neustadt #jazz #music"
+            mastodon.status_post(status)    
+         
+        if number_of_events == 0:
+            print("No events found for today.")
+        else:
+            print(str(number_of_events) + " event(s) posted for today.")
+    
+    except Exception as e:
+        print("Failed to fetch or parse the calendar.")
+        print(e)
+
+        
